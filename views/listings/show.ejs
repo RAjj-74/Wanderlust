@@ -1,0 +1,64 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3">
+    <div class="col-8 offset-3">
+        <h3><%= listingOne.title %></h3>
+    </div>
+    <div class="card col-6 offset-3 show-card">
+        <img
+            src="<%= listingOne.image.url%>"
+            class="card-img-top show-img"
+            alt="listingOne_image"
+        />
+        <div class="card-body">
+            <p class="card-text">
+                <%= listingOne.description %> <br />
+                &#8377; <%= listingOne.price.toLocaleString("en-IN") %> <br />
+                <%= listingOne.location %> <br />
+                <%= listingOne.country %>
+            </p>
+        </div>
+    </div>
+</div>
+
+<br />
+
+<div class="btns">
+    <a
+        href="/listings/<%= listingOne.id %>/edit"
+        class="btn btn-dark col-1 offset-3 edit-btn"
+    >Edit</a>
+
+    <form method="POST" action="/listings/<%= listingOne._id %>?_method=DELETE">
+        <button class="btn btn-dark offset-5">Delete</button>
+    </form>
+    <hr>
+    <div class="col-8 offset-3">
+      <h4>Leave a Review</h4>
+      <form method="post" action="/listings/<%=listingOne._id%>/reviews" novalidate class="needs-validation" >
+          <div class="mb-3 mt-3">
+              <label for="rating">Rating</label>
+              <input type="range" min="1" max="5" id="rating" name="review[rating]" class="form-range">
+          </div>
+          <div mb-3 mt-3>
+              <label for="comment">Comments</label>
+              <textarea name="review[comment]" id="" cols="20" rows="5" class="form-control" required></textarea>
+          </div>
+          <br>
+          
+            <button class="btn btn-outline-dark">Submit</button>
+          
+          
+      </form>
+      <hr>
+      <h4>All Reviews</h4>
+      <ul>
+         <% for(review of listingOne.reviews) {%>
+            <li><%=review.comment%> ,<%=review.rating%>stars</li>
+       <%}%> 
+      </ul>
+     
+    </div>
+</div>
+
+<!-- <script src="/js/script.js"></script>//Not RUnning needs to be fixed! -->

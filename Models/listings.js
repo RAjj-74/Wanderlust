@@ -1,0 +1,33 @@
+const mongoose=require('mongoose');
+const listingSchema=new mongoose.Schema({
+  title:{
+    type:String,
+    required:true
+  },
+  description:{type:String},
+  
+  image:{
+    filename:String,
+    url:{
+      type:String,
+      default:"https://images.unsplash.com/photo-1788119117647-c5d2a76593dd?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      set:(v)=>v===''?"https://images.unsplash.com/photo-1788119117647-c5d2a76593dd?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D":v
+    }
+   
+  },
+  price:{type:Number},
+  location:{type:String},
+  country:{type:String},
+  reviews:[
+    {type:mongoose.Schema.Types.ObjectId,
+      ref:"Review",
+    }
+  ]
+
+  
+})
+
+const listing=mongoose.model("Listing",listingSchema); // listings collection with its schema constraints
+
+module.exports=listing;
+
